@@ -1,0 +1,42 @@
+
+
+Let this roadmap guide you step by step. Good luck with your project!    
+
+
+Wishk & Wish/
+│── index.html                # Homepage (landing page for cake shop)
+│── server.js                 # Backend entry (Express + MongoDB)
+│── db.js                     # MongoDB connection file
+│
+├── admin/                    # Admin section
+│   ├── admin_dashboard.html   # Admin UI (manage cakes, orders)
+│   ├── admin_dashboard.js     # Backend API for admin actions
+│   ├── admin_login.html       # Admin login page
+│   └── logout.js              # Admin logout logic
+│
+├── user/                     # User/customer section
+│   ├── cakes.html             # List of cakes with "Order Now" button
+│   ├── order_cake.html        # Cake order form
+│   ├── my_orders.html         # User’s orders page
+│   ├── login.html             # User login
+│   ├── register.html          # User registration
+│   └── logout.js              # User logout logic
+│
+├── components/                # React components
+│   ├── Navbar.jsx
+│   ├── Footer.jsx
+│   ├── CakeCard.jsx
+│   └── OrderForm.jsx
+│
+├── pages/                     # React pages
+│   ├── Home.jsx
+│   ├── Menu.jsx
+│   ├── Cart.jsx
+│   ├── Checkout.jsx
+│   └── Profile.jsx
+│
+└── assets/
+    ├── images/                # Cake images + logo
+    ├── css/style.css          # Common styling
+    └── js/script.js           # Custom JS if needed
+

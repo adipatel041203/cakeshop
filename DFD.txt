@@ -1,0 +1,82 @@
+Level 0: Context Diagram (Highest Level)
+
+┌─────────────┐          ┌─────────────────────────────────┐          ┌───
+│   Customer  │──────────│    Cake Shop Management System  │──────────│   Admin     │
+│             │          │                                 │          │             │
+└─────────────┘          └─────────────────────────────────┘          └───
+         │                            │                            │
+         │                            │                            │
+         ▼                            ▼                            ▼
+┌─────────────────┐        ┌─────────────────────┐        ┌────────────
+│ External Entities│        │  System Boundary    │        │ External Entities│
+└─────────────────┘        └─────────────────────┘        └────────────
+
+Level 1 DFD: Major Processes
+
+Detailed Level 2 DFDs
+1. Customer Authentication Process
+
+┌──────────────────────────────────
+│                   CUSTOMER AUTHENTICATION               │
+└──────────────────────────────────
+         │                    │                    │
+         ▼                    ▼                    ▼
+┌─────────────────┐  ┌─────────────────┐  
+│  1.1 Login      │  │  1.2 Register   │  │  1.3 Logout     │
+│                 │  │                 │  │                 │
+│ - Verify email  │  │ - Create account│  │ - Clear session │
+│ - Check password│  │ - Hash password │  │ - Remove token  │
+│ - Generate token│  │ - Save to DB    │  │ - Redirect      │
+└─────────────────┘  └─────────────────┘  
+         │                    │                    │
+         ▼                    ▼                    ▼
+    ┌──────────┐          ┌──────────┐          ┌──────────┐
+    │ User DB  │          │ User DB  │          │ Session  │
+    └──────────┘          └──────────┘          └──────────┘
+
+2. Order Management Process
+
+┌──────────────────────────────────────
+│                    ORDER MANAGEMENT                     │                |
+└──────────────────────────────────────
+         │                    │                    │
+         ▼                    ▼                    ▼
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│  3.1 Create     │  │  3.2 View       │  │  3.3 Cancel     │
+│     Order       │  │     Orders      │  │     Order       │
+│                 │  │                 │  │                 │
+│ - Select cake   │  │ - Fetch user    │  │ - Check status  │
+│ - Fill details  │  │   orders        │  │ - Update status │
+│ - Validate data │  │ - Filter by     │  │ - Notify admin  │
+│ - Save to DB    │  │   status        │  │ - Update DB     │
+└─────────────────┘  └─────────────────┘  └─────────────────┘
+         │                    │                    │
+         ▼                    ▼                    ▼
+    ┌──────────┐          ┌──────────┐          ┌──────────┐
+    │ Order DB │          │ Order DB │          │ Order DB │
+    └──────────┘          └──────────┘          └──────────┘
+
+3. Admin Management Process
+
+┌─────────────────────────────────────────────────────────┐
+│                    ADMIN MANAGEMENT                     │
+└─────────────────────────────────────────────────────────┘
+         │                    │                    │
+         ▼                    ▼                    ▼
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│  6.1 Process    │  │  7.1 Manage     │  │  8.1 Generate   │
+│     Orders      │  │     Cakes       │  │     Reports     │
+│                 │  │                 │  │                 │
+│ - View all      │  │ - Add new cakes │  │ - Sales report  │
+│   orders        │  │ - Edit existing │  │ - Order stats   │
+│ - Update status │  │ - Delete cakes  │  │ - Revenue       │
+│ - Notify users  │  │ - Update prices │  │ - Popular items │
+└─────────────────┘  └─────────────────┘  └─────────────────┘
+         │                    │                    │
+         ▼                    ▼                    ▼
+    ┌──────────┐          ┌──────────┐          ┌──────────┐
+    │ Order DB │          │ Cake DB  │          │ All DBs  │
+    └──────────┘          └──────────┘          └──────────┘
+
+	
+
